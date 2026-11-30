@@ -26,11 +26,18 @@ admin" --
 ```
  
 ## 원리
-sqli의 원리이다. 입력한 id는 쌍따옴표""안에서 처리 되는데 admin"으로 강제로 닫아버리고 그 뒤의 입력값은 --으로 주석처리해버리면 select * from users where userid="admin" --" and userpassword="..." --뒤로는 비밀번호 검사가 사라져서 로그인이 가능하게 되어버린다. 즉, 비밀번호 검사를 무효화 시켜버린 것이다.
+sqli의 원리이다. 입력한 id는 쌍따옴표""안에서 처리 되는데 admin"으로 강제로 닫아버리고 그 뒤의 입력값은 --으로 주석처리해버리면 
+```sql
+select * from users where userid="admin" --" and userpassword="..."
+```
+--뒤로는 비밀번호 검사가 사라져서 로그인이 가능하게 되어버린다. 즉, 비밀번호 검사를 무효화 시켜버린 것이다.
  
 ## 대응 방안
 Prepared Statement을 사용하여 입력값을 쿼리 문법이 아니라 그저 데이터로만 취급하게 한다.
-예: query_db('select * from users where userid=? and userpassword=?', (userid, userpassword))
+```python
+#예 
+query_db('select * from users where userid=? and userpassword=?', (userid, userpassword))
+```
  
 ## 배운 점
 -따옴표 종류(' vs ")를 서버 쿼리에 맞춰야 한다. 습관대로 '만 쓰면 안 되고, 반드시 소스 코드를 보고 맞춰야 한다. 
