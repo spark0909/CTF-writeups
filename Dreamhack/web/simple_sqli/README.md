@@ -41,3 +41,5 @@ query_db('select * from users where userid=? and userpassword=?', (userid, userp
  
 ## 배운 점
 -따옴표 종류(' vs ")를 서버 쿼리에 맞춰야 한다. 습관대로 '만 쓰면 안 되고, 반드시 소스 코드를 보고 맞춰야 한다. 
+
+<img width="932" height="80" alt="image" src="https://github.com/user-attachments/assets/5c2fa3d5-8bc0-47d1-8e91-71e1d18d65bf" />
