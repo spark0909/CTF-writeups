@@ -54,6 +54,8 @@ users 테이블 말고도 fake_table_name이란게 존재라고 그 안에 플�
 ```
 information_schema를 통해 이 DB에 어떤 테이블이 존재하는지 알아내면
 
+<img width="1093" height="197" alt="image" src="https://github.com/user-attachments/assets/c43914d8-ec8d-4438-99ad-1b285a9a4b78" />
+
 init.sql에 보였던 fake_table_name은 실제 서버에는 없거나 가짜 플래그(DH{sample flag})만 든 미끼였고,
 실제 플래그는 onlyflag 테이블에 존재한다는 것을 알 수 있다.
 
@@ -63,11 +65,16 @@ init.sql에 보였던 fake_table_name은 실제 서버에는 없거나 가짜 �
 이제 이 테이블에 어떤 컬럼들이 있는지 알아내자.
 다음과 같은 컬럼들이 존재한다.
 
+<img width="1075" height="429" alt="image" src="https://github.com/user-attachments/assets/57a07280-9ceb-4ef4-8d6a-ab0e0fc7b25d" />
+
 ```sql
 ' union select sname, svalue, sflag, sclose from onlyflag #
 ```
 이 컬럼들의 데이터를 확인해보자.
 다음과 같이 플래그를 획득할 수 있다.
+<img width="1447" height="136" alt="image" src="https://github.com/user-attachments/assets/6459c423-c309-48ae-a280-2f78ec2b082f" />
+
+
 이렇게 해서 나뉘어진 플래그를 이어서 입력했더니 자꾸 틀렸다고 한다.
 왜지
 
@@ -75,6 +82,9 @@ init.sql에 보였던 fake_table_name은 실제 서버에는 없거나 가짜 �
 ' union select concat(sname, svalue, sflag, sclose), 2, 3, 4 from onlyflag #
 ```
 concat을 이용해서 붙여서 출력했더니 된다.
+
+<img width="1604" height="141" alt="image" src="https://github.com/user-attachments/assets/e4cd048e-2c01-4419-8473-ec526ee51c5a" />
+
 flag가 여러 컬럼에 쪼개져 저장돼 있어서, 각각 뽑으면 조각으로 나온다.
 하나의 컬럼이 누락되어, 일부 플래그가 출력이 안되었던 것이다.
 
