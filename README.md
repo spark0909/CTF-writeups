@@ -26,4 +26,4 @@ Dreamhack/
 | 2026-11-xx | baby_union | Silver4 | SQL Injection (UNION) | [writeup](./Dreamhack/web/baby_union/) |
 | 2026-12-02 | error_based_sqli | Silver3 | SQL Injection (Error-based) | [writeup](./Dreamhack/web/error_based_sqli/) |
 | 2026-12-03 | xss-1 | Bronze2 | XSS (Reflected, 쿠키 탈취) | [writeup](./Dreamhack/web/xss-1/) |
-
+| 2026-12-04 | xss-2 | Bronze1 | XSS (DOM-based, 쿠키 탈취) | [writeup](./Dreamhack/web/xss-2/) |
